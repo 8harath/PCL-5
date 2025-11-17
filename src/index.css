@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Neobrutalism Card */
+  .neo-card {
+    border: 4px solid #000000;
+    border-radius: 0;
+    background: #FFFFFF;
+    padding: 1.5rem;
+  }
+
+  /* Neobrutalism Border */
+  .neo-border {
+    border: 4px solid #000000;
+  }
+
+  /* Hard Shadow (optional) */
+  .neo-shadow {
+    box-shadow: 8px 8px 0px #000000;
+  }
+
+  /* Typography */
+  .neo-title {
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.2;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  .neo-heading {
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.3;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  .neo-subheading {
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  .neo-body {
+    font-weight: 400;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+}
+
+/* Simple slide transition */
+.slide-enter {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.slide-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 200ms ease-out;
+}
+
+.slide-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-exit-active {
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: all 200ms ease-out;
+}
