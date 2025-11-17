@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Header } from './components/Header';
 import { NavigationAreas } from './components/NavigationAreas';
 import { Slide01 } from './slides/Slide01';
@@ -25,13 +26,16 @@ const slides = [
 
 function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [direction, setDirection] = useState(0); // 1 for next, -1 for previous
   const totalSlides = slides.length;
 
   const goToNextSlide = () => {
+    setDirection(1);
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
   };
 
   const goToPreviousSlide = () => {
+    setDirection(-1);
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
 
@@ -53,15 +57,72 @@ function App() {
 
   const CurrentSlideComponent = slides[currentSlide];
 
+  // Spring animation variants with 3D effects
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? '100%' : '-100%',
+      opacity: 0,
+      scale: 0.95,
+      rotateY: direction > 0 ? 5 : -5,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      scale: 1,
+      rotateY: 0,
+    },
+    exit: (direction: number) => ({
+      x: direction > 0 ? '-100%' : '100%',
+      opacity: 0,
+      scale: 0.95,
+      rotateY: direction > 0 ? -5 : 5,
+    }),
+  };
+
+  const transition = {
+    x: {
+      type: 'spring' as const,
+      stiffness: 300,
+      damping: 30,
+    },
+    opacity: {
+      duration: 0.3,
+      ease: 'easeInOut' as const,
+    },
+    scale: {
+      duration: 0.3,
+      ease: 'easeInOut' as const,
+    },
+    rotateY: {
+      duration: 0.3,
+      ease: 'easeInOut' as const,
+    },
+  };
+
   return (
-    <div className="min-h-screen bg-white text-black">
-      <Header currentSlide={currentSlide + 1} totalSlides={totalSlides} />
+    <div className="min-h-screen bg-black p-6">
+      {/* Black frame outer container (6px padding) */}
+      <div className="min-h-[calc(100vh-48px)] bg-white p-8 overflow-hidden">
+        {/* White slide container with 8px internal padding */}
+        <Header currentSlide={currentSlide + 1} totalSlides={totalSlides} />
 
-      <div className="transition-opacity duration-200">
-        <CurrentSlideComponent />
+        <AnimatePresence mode="wait" custom={direction}>
+          <motion.div
+            key={currentSlide}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={transition}
+            style={{ perspective: 1000 }}
+          >
+            <CurrentSlideComponent />
+          </motion.div>
+        </AnimatePresence>
+
+        <NavigationAreas onPrevious={goToPreviousSlide} onNext={goToNextSlide} />
       </div>
-
-      <NavigationAreas onPrevious={goToPreviousSlide} onNext={goToNextSlide} />
     </div>
   );
 }
