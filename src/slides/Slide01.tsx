@@ -1,30 +1,31 @@
 import React from 'react';
 import { SlideContainer } from '../components/SlideContainer';
-import { NeoCard } from '../components/NeoCard';
 
 export const Slide01: React.FC = () => {
   return (
     <SlideContainer>
-      <div className="flex flex-col items-center justify-center gap-8 text-center">
-        <NeoCard className="w-full">
-          <h1 className="neo-title uppercase">
+      <div className="flex flex-col items-center justify-center gap-10 text-center">
+        <div className="neo-card-brutal w-full py-12">
+          <h1 className="neo-title">
             BLOCKCHAIN INTEGRATION<br />IN GAMING ECOSYSTEMS
           </h1>
-        </NeoCard>
+        </div>
 
-        <NeoCard className="w-full">
-          <p className="neo-heading">Research Progress Report</p>
-          <p className="neo-subheading mt-2">Semester 1 → Semester 2</p>
-        </NeoCard>
+        <div className="neo-box w-full py-8">
+          <p className="neo-heading text-white">Research Progress Report</p>
+          <p className="neo-subheading mt-3 text-white">Semester 1 → Semester 2</p>
+        </div>
 
-        <div className="mt-8 space-y-4">
-          <p className="neo-body font-bold">
-            BHARATH K · SURAJ SHENOY · AVANI SINGH<br />
-            TANUSHKA JAIN · SWAMY SAMARTHA
-          </p>
+        <div className="mt-6 space-y-6">
+          <div className="neo-card inline-block px-8 py-6">
+            <p className="neo-body-bold uppercase">
+              BHARATH K · SURAJ SHENOY · AVANI SINGH<br />
+              TANUSHKA JAIN · SWAMY SAMARTHA
+            </p>
+          </div>
 
-          <p className="neo-body mt-6">
-            <span className="font-bold">JAIN UNIVERSITY</span><br />
+          <p className="neo-body-bold">
+            <span className="font-black text-xl">JAIN UNIVERSITY</span><br />
             Computer Science & Engineering<br />
             November 2025
           </p>
